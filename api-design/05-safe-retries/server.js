@@ -85,10 +85,6 @@ app.post('/events/:id/bookings', authenticate, (req, res) => {
     return sendError(res, 400, 'INVALID_SEATS', 'seats must be a whole number above 0');
   }
 
-  // 3. Check availability
-  if (seats > event.availableSeats) {
-    return sendError(res, 409, 'NOT_ENOUGH_SEATS', 'Not enough seats available');
-  }
   const key = req.get('Idempotency-Key');
 if (!key) {
   return sendError(res, 400, 'IDEMPOTENCY_KEY_NOT_FOUND', 'IDEMPOTENCY_KEY MUST BE PRESENT');
