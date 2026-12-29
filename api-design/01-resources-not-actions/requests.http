@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:3000
+
+### 1. Log in as user 7
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{ "userId": 7 }
+
+### 2. Book seats, and lie about the userId
+POST {{baseUrl}}/events/1/bookings
+Authorization: Bearer {{login.response.body.$.data.token}}
+Content-Type: application/json
+
+{ "seats": 2, "userId": 9 }
+
+### 3. Book with a damaged token
+POST {{baseUrl}}/events/1/bookings
+Authorization: Bearer {{login.response.body.$.data.token}}x
+Content-Type: application/json
+
+{ "seats": 2 }
+
+### 4. See all bookings
+GET {{baseUrl}}/bookings
